@@ -1,0 +1,10 @@
+from flask import Flask
+from .auth import bp as auth_bp
+from .health import bp as health_bp
+from .devices import bp as devices_bp
+
+
+def register_blueprints(app: Flask) -> None:
+    app.register_blueprint(health_bp, url_prefix="/api/v1")
+    app.register_blueprint(auth_bp, url_prefix="/api/v1/auth")
+    app.register_blueprint(devices_bp, url_prefix="/api/v1/devices")

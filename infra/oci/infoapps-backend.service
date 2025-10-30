@@ -1,0 +1,16 @@
+[Unit]
+Description=InfoApps Backend Flask
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/infoapps/backend
+Environment=PYTHONUNBUFFERED=1
+Environment=DATABASE_URL=postgresql+psycopg2://postgres:postgres@127.0.0.1:5432/infomobile
+Environment=SECRET_KEY=change-me
+Environment=JWT_SECRET_KEY=change-me
+ExecStart=/opt/infoapps/backend/.venv/bin/python run.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
